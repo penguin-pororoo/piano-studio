@@ -31,7 +31,7 @@ button{cursor:pointer;font-weight:600;transition:transform .15s}button:active{tr
 .add{width:100%;padding:15px;margin-top:6px;box-shadow:0 8px 20px #7656c94d}
 .les{display:flex;gap:9px;align-items:center}
 .les>div{flex:1;min-width:0;overflow-wrap:anywhere;cursor:pointer}
-.les button{padding:9px 11px}
+.les button{padding:8px 0}
 .time{font-weight:800}
 .av{width:38px;height:38px;border-radius:14px;display:grid;place-items:center;font-weight:800;flex:none!important}
 .tag{color:#a5367a;font-size:12px;font-weight:600;display:block}
@@ -88,6 +88,10 @@ dialog[open]{animation:up .35s cubic-bezier(.2,.9,.3,1.1)}dialog::backdrop{backd
 dialog:before{content:"";display:block;width:40px;height:5px;border-radius:5px;background:var(--line);margin:-10px auto 12px}
 progress{appearance:none;-webkit-appearance:none;height:10px;border:0;border-radius:9px;overflow:hidden;background:var(--soft);margin-top:8px}progress::-webkit-progress-bar{background:var(--soft)}progress::-webkit-progress-value{background:linear-gradient(90deg,#7656c9,#d46aa8);transition:width .5s}progress::-moz-progress-bar{background:var(--acc)}
 .fly{position:fixed;bottom:35%;z-index:20;font-size:30px;color:#7656c9;pointer-events:none;animation:fly 1s ease-out forwards}@keyframes fly{to{transform:translateY(-200px) rotate(30deg);opacity:0}}
+.les{gap:6px;padding:14px 10px}.les>.av{width:30px;height:30px;border-radius:11px}.les button{width:34px;padding:8px 0;flex:none}.les small{font-size:12px}.les button.x{color:#a5367a;background:#fbeef6;border-color:#f3d9ea}
+.les.gone{animation:gone .35s ease forwards!important;pointer-events:none}@keyframes gone{to{opacity:0;transform:translateX(-110%) rotate(-4deg)}}
+.strip button.on{animation:ok .4s ease}.bars i{transform-origin:bottom}.hero:after{animation:float 3s ease-in-out infinite alternate}
+.chips button{animation:rise .3s ease backwards}.chips button:nth-child(even){animation-delay:.08s}
 </style>
 </head>
 <body>
@@ -134,7 +138,7 @@ function save(){if(broken)return alert('Данные не читаются, со
 function undo(){[L,S]=JSON.parse(prev);save();$('toast').hidden=true;render()}
 let popId=null;
 function notes(){for(let i=0;i<7;i++){const n=document.createElement('span');n.className='fly';n.textContent='♪♫♩'[i%3];n.style.cssText=`left:${10+i*13}%;animation-delay:${i*.05}s`;document.body.append(n);setTimeout(()=>n.remove(),1600)}}
-const item=(l,withDate)=>`<div class="card les${l.home?' home':''}" data-id="${l.id}"><span class="time">${l.time}</span><span class="av" onclick="card(L.find(x=>x.id==='${l.id}').name)" style="background:hsl(${[...l.name].reduce((a,c)=>a+c.charCodeAt(0)*7,0)%360} 70% 86%)">${esc(l.name[0])}</span><div onclick="openForm('${l.id}')"><b>${esc(l.name)}</b><small>${withDate?fmt(l.date,{day:'numeric',month:'long'})+', ':''}${l.dur} мин, ${rub(l.price)}</small>${l.home?'<span class="hm">🏠 На дому</span>':''}${l.paid===false?'<span class="tag">Не оплачен</span>':''}${l.from?`<span class="tag">Перенесён с ${fmt(l.from.date,{day:'numeric',month:'short'})}, ${esc(l.from.time)}</span>`:''}</div>${l.done?'':`<button onclick="openMove('${l.id}')" aria-label="Перенести">⇄</button>`}<button class="${l.done?'on':''}${l.id===popId?' pop':''}" onclick="toggle('${l.id}')">${l.done?'✓':'○'}</button></div>`;
+const item=(l,withDate)=>`<div class="card les${l.home?' home':''}" data-id="${l.id}"><span class="time">${l.time}</span><span class="av" onclick="card(L.find(x=>x.id==='${l.id}').name)" style="background:hsl(${[...l.name].reduce((a,c)=>a+c.charCodeAt(0)*7,0)%360} 70% 86%)">${esc(l.name[0])}</span><div onclick="openForm('${l.id}')"><b>${esc(l.name)}</b><small>${withDate?fmt(l.date,{day:'numeric',month:'long'})+', ':''}${l.dur} мин, ${rub(l.price)}</small>${l.home?'<span class="hm">🏠 На дому</span>':''}${l.paid===false?'<span class="tag">Не оплачен</span>':''}${l.from?`<span class="tag">Перенесён с ${fmt(l.from.date,{day:'numeric',month:'short'})}, ${esc(l.from.time)}</span>`:''}</div>${l.done?'':`<button onclick="openMove('${l.id}')" aria-label="Перенести">⇄</button><button class="x" onclick="cancelL('${l.id}')" aria-label="Отменить урок">✕</button>`}<button class="${l.done?'on':''}${l.id===popId?' pop':''}" onclick="toggle('${l.id}')">${l.done?'✓':'○'}</button></div>`;
 const list=(a,empty)=>a.length?a.map(l=>item(l)).join(''):`<div class="card"><small>${empty}</small></div>`;
 function render(){
  sort(L);
@@ -177,7 +181,7 @@ function render(){
  $('nav').innerHTML=[['home','Главная','M3 11l9-8 9 8M5 10v10h14V10'],['plan','Расписание','M4 6h16v14H4zM4 10h16M8 3v4M16 3v4'],['people','Ученики','M12 4a4 4 0 100 8 4 4 0 000-8M4 21c1-8 15-8 16 0'],['money','Прибыль','M5 20v-7M12 20V4M19 20v-11'],['view','Обзор','M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z']].map(([p,n,d])=>`<button class="${p===page?'on':''}" onclick="page='${p}';render();scrollTo(0,0)"><svg viewBox="0 0 24 24"><path d="${d}"/></svg>${n}</button>`).join('');
  if(page!==seen){hist.push(seen);seen=page}$('bk').hidden=page==='home';
  const el=$('strip');if(el){if(sp!==null)el.scrollLeft=sp;const c=el.querySelector('.on');if(sp===null||c.offsetLeft<el.scrollLeft||c.offsetLeft+c.offsetWidth>el.scrollLeft+el.clientWidth)el.scrollLeft=c.offsetLeft-(el.clientWidth-c.offsetWidth)/2}
- const k=page+mode;app.className=k===last?'':'in';last=k;
+ const k=page+mode;app.className=k===last?'':'in';if(k!==last)app.querySelectorAll('.big').forEach(countUp);last=k;
 }
 function go(n){day=shift(day,n);render()}
 function toggle(id){
@@ -186,6 +190,16 @@ function toggle(id){
  if(l.done){if(l.sub)st.c=(+st.c||0)+1;l.done=false;delete l.paid;delete l.sub;save();render()}
  else if(st.c>0){mark(true,true);ask('Урок проведён ✓',`${l.name}: из абонемента списан 1 урок. Осталось: ${st.c}`,[['Понятно']])}
  else ask('Урок оплачен?',`${l.name}, ${rub(l.price)}`,[['Оплачен ✓',()=>mark(true)],['Не оплачен',()=>mark(false)]],true);
+}
+function cancelL(id){
+ const l=L.find(x=>x.id===id);
+ ask('Отменить урок?',`${l.name}, ${fmt(l.date,{day:'numeric',month:'long'})} в ${l.time}. Удалится только этот урок, остальные недели останутся.`,[['Да, отменить',()=>{const c=app.querySelector(`[data-id="${id}"]`);if(c)c.classList.add('gone');setTimeout(()=>{L=L.filter(x=>x.id!==id);save();render()},350)}]],true);
+}
+function countUp(e){
+ const t=e.textContent;if(!/^\d[\d\s]*(₽)?$/.test(t))return;
+ const n=+t.replace(/\D/g,''),t0=performance.now();
+ const step=now=>{const k=Math.min(1,Math.max(0,(now-t0)/600));e.textContent=k<1?Math.round(n*k).toLocaleString('ru-RU')+(t.includes('₽')?' ₽':''):t;if(k<1)requestAnimationFrame(step)};
+ requestAnimationFrame(step);
 }
 function ask(title,text,buttons,canBack){
  const d=$('pay');$('pb').innerHTML=`<h2 style="margin-top:0">${title}</h2><p>${esc(text)}</p>`;
