@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Студия">
+<title>Фортепианная студия</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef0f6;--card:#fff;--ink:#14162b;--mute:#686c86;--acc:#4b3fe0;--gold:#d9a441;--line:#dcdfea;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1022;--card:#1a1d36;--ink:#f3f2fa;--mute:#9da0bd;--acc:#8b80ff;--line:#2d3154;color-scheme:dark}}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px Manrope,system-ui,sans-serif;padding:0 0 calc(100px + env(safe-area-inset-bottom))}
+main{max-width:620px;margin:auto;padding:16px}
+header{background:#14162b;color:#fff;padding:calc(24px + env(safe-area-inset-top)) 20px 0}
+h1{font:600 28px 'Playfair Display',Georgia,serif;max-width:620px;margin:0 auto 18px}
+.keys{height:34px;max-width:620px;margin:auto;background:repeating-linear-gradient(90deg,#fffdf6 0 27px,#14162b 27px 29px);position:relative}
+.keys:after{content:"";position:absolute;inset:0 0 14px;background:repeating-linear-gradient(90deg,transparent 0 22px,#14162b 22px 35px,transparent 35px 51px,#14162b 51px 64px,transparent 64px 109px,#14162b 109px 122px,transparent 122px 138px,#14162b 138px 151px,transparent 151px 167px,#14162b 167px 180px,transparent 180px 203px)}
+h2{font:600 21px 'Playfair Display',Georgia,serif;margin:22px 0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:10px}
+.hero{background:linear-gradient(135deg,#4b3fe0,#2a2175);color:#fff;border:0;padding:22px}
+.big{font-size:36px;font-weight:800}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.les{display:flex;gap:12px;align-items:center}
+.les>div{flex:1;min-width:0;overflow-wrap:anywhere;cursor:pointer}
+.time{font-weight:800;font-size:18px;border-right:3px solid var(--gold);padding-right:12px}
+small{color:var(--mute);display:block}.hero small{color:#d8d5ff}
+button,input{font:inherit;color:inherit;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:11px}
+button{cursor:pointer;font-weight:600}
+.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.days button{padding:8px 0;font-size:13px}.days b{display:block;font-size:17px}
+.days i{display:block;height:5px;width:5px;border-radius:5px;margin:3px auto 0}.days i.dot{background:var(--gold)}
+.row{display:flex;gap:8px;align-items:center;justify-content:space-between}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;gap:8px;padding:10px 10px calc(10px + env(safe-area-inset-bottom))}
+nav button{flex:1;max-width:190px}
+.add{width:100%;background:var(--acc);color:#fff;border:0;padding:15px;margin-top:6px}
+dialog{width:min(420px,94vw);border:0;border-radius:22px;padding:20px;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:#0009}
+label{display:block;font-size:13px;color:var(--mute);margin-top:10px}
+label input:not([type=checkbox]){display:block;width:100%;margin-top:4px;color:var(--ink);font-size:16px}
+body{background:radial-gradient(90% 40% at 100% 0,#8b5cf633,transparent),radial-gradient(80% 40% at 0 60%,#ec489922,transparent),var(--bg);min-height:100vh}
+header{background:linear-gradient(120deg,#14162b,#34206b 60%,#6d2a6e);border-radius:0 0 28px 28px;overflow:hidden;padding-bottom:16px}
+.keys{border-radius:0 0 10px 10px;overflow:hidden;height:40px;box-shadow:0 8px 20px #0006}
+.card{box-shadow:0 8px 24px #3b2f8a14}
+.hero{background:linear-gradient(135deg,#5b45f0,#8a2f9e 65%,#c2417a);position:relative;overflow:hidden}
+.hero:after{content:"♪";position:absolute;right:14px;top:-18px;font-size:130px;opacity:.14}
+.add{background:linear-gradient(90deg,#5b45f0,#a23b95);border-radius:16px}
+.av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;flex:none!important}
+.les{gap:9px}.les button{padding:9px}
+.tag{color:#c2417a;font-size:12px;font-weight:600;display:block}
+nav{border-radius:22px 22px 0 0}nav button{font-size:13px;padding:11px 2px}
+</style>
+</head>
+<body>
+<header><h1>Фортепианная студия</h1><div class="keys"></div></header>
+<main id="app"></main>
+<nav id="nav"></nav>
+<dialog id="dlg"><form id="f">
+<h2 id="ft" style="margin-top:0"></h2>
+<label>Фамилия ученика<input name="name" list="names" required autocomplete="off"></label><datalist id="names"></datalist>
+<label>Дата<input name="date" type="date" required></label>
+<div class="grid"><label>Начало<input name="time" type="time" required></label><label>Минут<input name="dur" type="number" min="5" max="300" required></label></div>
+<label>Цена урока, ₽<input name="price" type="number" min="0" required></label>
+<label id="rep"><input type="checkbox" name="rep"> Повторять каждую неделю (12 недель)</label>
+<label id="all"><input type="checkbox" name="all"> Применить и к следующим неделям</label>
+<button class="add">Сохранить урок</button>
+<div class="grid" style="margin-top:8px"><button type="button" id="del">Удалить</button><button type="button" onclick="dlg.close()">Отмена</button></div>
+</form></dialog>
+<dialog id="mv"><form id="m"><h2 style="margin-top:0">Перенести разово</h2><small id="mi"></small>
+<label>Новая дата<input name="date" type="date" required></label><label>Новое время<input name="time" type="time" required></label>
+<button class="add">Перенести этот урок</button><div class="grid" style="margin-top:8px"><button type="button" id="back">Вернуть назад</button><button type="button" onclick="mv.close()">Отмена</button></div></form></dialog>
+<script>
+const KEY='piano-studio',$=id=>document.getElementById(id),app=$('app'),dlg=$('dlg'),f=$('f');
+let L=[],broken=false,page='home',edit=null;
+try{L=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(L))throw 0}catch(e){L=[];broken=true}
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const D=s=>new Date(s+'T12:00');
+const shift=(s,n)=>{const d=D(s);d.setDate(d.getDate()+n);return iso(d)};
+let day=iso(new Date()),month=day.slice(0,7);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const rub=n=>n.toLocaleString('ru-RU')+' ₽';
+const sum=a=>a.reduce((s,l)=>s+l.price,0);
+const fmt=(s,o)=>D(s).toLocaleDateString('ru-RU',o);
+const sort=a=>a.sort((x,y)=>(x.date+x.time).localeCompare(y.date+y.time));
+function save(){if(broken)return alert('Данные не читаются, сохранение отключено, чтобы их не стереть.');try{localStorage.setItem(KEY,JSON.stringify(L))}catch(e){alert('Не удалось сохранить на этом устройстве')}}
+const item=(l,withDate)=>`<div class="card les"><span class="time">${l.time}</span><span class="av" style="background:hsl(${[...l.name].reduce((a,c)=>a+c.charCodeAt(0)*7,0)%360} 55% 48%)">${esc(l.name[0])}</span><div onclick="openForm('${l.id}')"><b>${esc(l.name)}</b><small>${withDate?fmt(l.date,{day:'numeric',month:'long'})+', ':''}${l.dur} мин, ${rub(l.price)}</small>${l.from?`<span class="tag">Перенесён с ${fmt(l.from.date,{day:'numeric',month:'short'})}, ${esc(l.from.time)}</span>`:''}</div>${l.done?'':`<button onclick="openMove('${l.id}')" aria-label="Перенести">⇄</button>`}<button class="${l.done?'on':''}" onclick="toggle('${l.id}')">${l.done?'✓':'○'}</button></div>`;
+const list=(a,empty)=>a.length?a.map(l=>item(l)).join(''):`<div class="card"><small>${empty}</small></div>`;
+function render(){
+ sort(L);
+ const now=new Date(),today=iso(now),t=now.toTimeString().slice(0,5);
+ const inM=m=>L.filter(l=>l.date.startsWith(m));
+ let h='';
+ if(page==='home'){
+  const next=L.find(l=>!l.done&&(l.date>today||l.date===today&&l.time>=t));
+  const m=inM(today.slice(0,7)).filter(l=>l.done);
+  h=`<div class="card hero"><small>Следующий урок</small><div class="big">${next?next.time:'Свободно'}</div>${next?esc(next.name)+', '+fmt(next.date,{weekday:'long',day:'numeric',month:'long'}):'Добавьте урок в расписание'}</div>
+  <div class="grid"><div class="card"><small>Уроков за месяц</small><div class="big">${m.length}</div></div><div class="card"><small>Заработано</small><b style="font-size:23px">${rub(sum(m))}</b></div></div>
+  <h2>Сегодня, ${fmt(today,{day:'numeric',month:'long'})}</h2>${list(L.filter(l=>l.date===today),'Сегодня уроков нет')}`;
+ }
+ if(page==='plan'){
+  const mon=shift(day,-((D(day).getDay()+6)%7));
+  h=`<div class="row" style="margin-bottom:8px"><button onclick="go(-7)" aria-label="Прошлая неделя">‹</button><input type="date" value="${day}" onchange="if(this.value){day=this.value;render()}"><button onclick="go(7)" aria-label="Следующая неделя">›</button></div><div class="days">`;
+  for(let i=0;i<7;i++){const d=shift(mon,i);h+=`<button class="${d===day?'on':''}" onclick="day='${d}';render()">${fmt(d,{weekday:'short'})}<b>${D(d).getDate()}</b><i class="${L.some(l=>l.date===d)?'dot':''}"></i></button>`}
+  h+=`</div><h2>${fmt(day,{weekday:'long',day:'numeric',month:'long'})}</h2>${list(L.filter(l=>l.date===day),'В этот день пока свободно')}`;
+ }
+ if(page==='money'){
+  const all=inM(month),done=all.filter(l=>l.done),by={};
+  done.forEach(l=>(by[l.name]=by[l.name]||[]).push(l));
+  const wait=all.filter(l=>!l.done&&l.date<=today);
+  h=`<input type="month" value="${month}" onchange="if(this.value){month=this.value;render()}" style="width:100%;margin-bottom:10px">
+  <div class="card hero"><small>Заработано за месяц</small><div class="big">${rub(sum(done))}</div>Проведено уроков: ${done.length}</div>
+  <div class="grid"><div class="card"><small>Ещё не отмечено</small><b>${rub(sum(all)-sum(done))}</b></div><div class="card"><small>Всего по расписанию</small><b>${rub(sum(all))}</b></div></div>
+  <h2>По ученикам</h2>${Object.entries(by).map(([n,a])=>`<div class="card row"><div><b>${esc(n)}</b><small>Уроков: ${a.length}</small></div><b>${rub(sum(a))}</b></div>`).join('')||'<div class="card"><small>Отметьте урок как прошедший, и он появится здесь</small></div>'}
+  ${wait.length?'<h2>Прошли? Отметьте</h2>'+wait.map(l=>item(l,true)).join(''):''}
+  <h2>Резервная копия</h2><div class="grid"><button onclick="backup()">Скачать копию</button><button onclick="$('file').click()">Восстановить</button></div><input type="file" id="file" accept=".json" hidden onchange="restore(this.files[0])">`;
+ }
+ if(page==='fun')h=fun();
+ app.innerHTML=(page==='money'||page==='fun'?'':'<button class="add" style="margin-bottom:12px" onclick="openForm()">+ Добавить урок</button>')+h;
+ $('nav').innerHTML=[['home','Главная'],['plan','Расписание'],['money','Прибыль'],['fun','Фишки']].map(([p,n])=>`<button class="${p===page?'on':''}" onclick="stopM();page='${p}';render();scrollTo(0,0)">${n}</button>`).join('');
+}
+function go(n){day=shift(day,n);render()}
+function toggle(id){const l=L.find(x=>x.id===id);l.done=!l.done;save();render()}
+function openForm(id){
+ edit=L.find(l=>l.id===id)||null;f.reset();
+ const v=edit||{name:'',date:page==='plan'?day:iso(new Date()),time:'10:00',dur:40,price:1200};
+ ['name','date','time','dur','price'].forEach(k=>f[k].value=v[k]);
+ $('ft').textContent=edit?'Изменить урок':'Новый урок';
+ $('rep').hidden=!!edit;$('all').hidden=!(edit&&edit.series&&!edit.from);$('del').hidden=!edit;
+ $('names').innerHTML=[...new Set(L.map(l=>l.name))].map(n=>`<option value="${esc(n)}">`).join('');
+ dlg.showModal();
+}
+f.name.onchange=()=>{const l=[...L].reverse().find(x=>x.name===f.name.value.trim());if(l&&!edit)f.price.value=l.price};
+const targets=()=>f.all.checked&&edit.series?L.filter(l=>l.series===edit.series&&l.date>=edit.date):[edit];
+f.onsubmit=e=>{
+ e.preventDefault();
+ const v={name:f.name.value.trim(),time:f.time.value,dur:+f.dur.value,price:+f.price.value},date=f.date.value;
+ if(!v.name)return;
+ const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+ const series=f.rep.checked?uid():null;
+ const moved=edit?Math.round((D(date)-D(edit.date))/864e5):0;
+ const t=edit?targets().filter(l=>l===edit||!l.from):[];
+ const dates=edit?t.map(l=>shift(l.date,moved)):Array.from({length:series?12:1},(_,i)=>shift(date,i*7));
+ const min=s=>+s.slice(0,2)*60+ +s.slice(3);
+ const clash=L.find(l=>!t.includes(l)&&dates.includes(l.date)&&min(v.time)<min(l.time)+l.dur&&min(l.time)<min(v.time)+v.dur);
+ if(clash&&!confirm(`Пересекается с уроком: ${clash.name}, ${fmt(clash.date,{day:'numeric',month:'long'})} в ${clash.time}. Всё равно сохранить?`))return;
+ if(edit)t.forEach((l,i)=>Object.assign(l,v,{date:dates[i]}));
+ else dates.forEach(d=>L.push({...v,date:d,id:uid(),series,done:false}));
+ day=date;save();dlg.close();render();
+};
+$('del').onclick=()=>{const t=targets();if(!confirm(t.length>1?`Удалить уроки (${t.length})?`:'Удалить этот урок?'))return;L=L.filter(l=>!t.includes(l));save();dlg.close();render()};
+function backup(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(L)],{type:'application/json'}));a.download='studio-'+iso(new Date())+'.json';a.click()}
+async function restore(file){
+ if(!file)return;
+ try{const d=JSON.parse(await file.text());
+  if(!Array.isArray(d)||!d.every(l=>/^\w+$/.test(l.id)&&/^\d{4}-\d\d-\d\d$/.test(l.date)&&/^\d\d:\d\d$/.test(l.time)&&typeof l.name==='string'&&Number.isFinite(l.price)&&Number.isFinite(l.dur)))throw 0;
+  if(!confirm('Заменить текущие уроки данными из копии?'))return;
+  L=d;broken=false;save();render()}catch(e){alert('Это не файл копии студии')}
+}
+const mv=$('mv'),m=$('m');let cur;
+function openMove(id){cur=L.find(l=>l.id===id);m.date.value=cur.date;m.time.value=cur.time;$('mi').textContent=cur.name+'. Остальные недели не изменятся.';$('back').hidden=!cur.from;mv.showModal()}
+const mins=s=>+s.slice(0,2)*60+ +s.slice(3);
+const hm=n=>String(n/60|0).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
+function move(date,time){
+ const c=L.find(l=>l!==cur&&l.date===date&&mins(time)<mins(l.time)+l.dur&&mins(l.time)<mins(time)+cur.dur);
+ if(c&&!confirm(`В это время уже урок: ${c.name}, ${c.time}. Всё равно перенести?`))return;
+ const o=cur.from||{date:cur.date,time:cur.time};
+ cur.date=date;cur.time=time;
+ if(o.date===date&&o.time===time)delete cur.from;else cur.from=o;
+ day=date;save();mv.close();render();
+}
+m.onsubmit=e=>{e.preventDefault();move(m.date.value,m.time.value)};
+$('back').onclick=()=>move(cur.from.date,cur.from.time);
+let bpm=80,timer=null,ac,beat=0,task='Нажмите кнопку, и выпадет задание';
+const tasks=['Гамма до мажор двумя руками','Сыграть пьесу очень тихо','Угадать интервал на слух','Прохлопать ритм за учителем','Сочинить мелодию из трёх нот','Арпеджио с закрытыми глазами','Сыграть фрагмент в два раза медленнее'];
+function tick(){const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=beat++%4?800:1300;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.3,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.08);o.start();o.stop(ac.currentTime+.1)}
+function stopM(){clearInterval(timer);timer=null}
+function startM(){stopM();ac=ac||new AudioContext();ac.resume();beat=0;tick();timer=setInterval(tick,60000/bpm)}
+function metro(){timer?stopM():startM();render()}
+function tempo(v){bpm=+v;$('bpm').textContent=bpm;if(timer)startM()}
+function free(){
+ let at=540,o=[];
+ L.filter(l=>l.date===day).forEach(l=>{if(mins(l.time)-at>=40)o.push(hm(at)+' до '+hm(Math.min(mins(l.time),1200)));at=Math.max(at,mins(l.time)+l.dur)});
+ if(1200-at>=40)o.push(hm(at)+' до 20:00');
+ return o.filter(x=>x.slice(0,5)<'20:00').map(x=>'с '+x).join('<br>')||'Свободных окон нет';
+}
+function fun(){
+ const n=L.filter(l=>l.done).length,goal=[10,50,100,250,500,1000,5000].find(g=>g>n)||n+1000;
+ return `<h2>Метроном</h2><div class="card hero"><div class="big"><span id="bpm">${bpm}</span> уд/мин</div><input type="range" min="40" max="208" value="${bpm}" oninput="tempo(this.value)" style="width:100%" aria-label="Темп"><button onclick="metro()" style="color:#14162b;background:#fff">${timer?'Стоп':'Старт'}</button></div>
+ <h2>Свободные окна</h2><div class="card"><input type="date" value="${day}" onchange="if(this.value){day=this.value;render()}"><p style="margin-top:10px">${free()}</p></div>
+ <h2>Кубик заданий для ученика</h2><div class="card"><p style="margin-bottom:10px"><b>${task}</b></p><button onclick="task=tasks[Math.random()*tasks.length|0];render()">🎲 Бросить</button></div>
+ <h2>Ваши достижения</h2><div class="card">🏆 Проведено уроков: <b>${n}</b><small>До награды «${goal} уроков» осталось ${goal-n}</small><progress value="${n}" max="${goal}" style="width:100%"></progress></div>`;
+}
+render();
+</script>
+</body>
+</html>
