@@ -2,58 +2,81 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Студия">
 <title>Фортепианная студия</title>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#eef0f6;--card:#fff;--ink:#14162b;--mute:#686c86;--acc:#4b3fe0;--gold:#d9a441;--line:#dcdfea;color-scheme:light}
-@media(prefers-color-scheme:dark){:root{--bg:#0e1022;--card:#1a1d36;--ink:#f3f2fa;--mute:#9da0bd;--acc:#8b80ff;--line:#2d3154;color-scheme:dark}}
-*{box-sizing:border-box;margin:0}
-body{background:var(--bg);color:var(--ink);font:16px Manrope,system-ui,sans-serif;padding:0 0 calc(100px + env(safe-area-inset-bottom))}
-main{max-width:620px;margin:auto;padding:16px}
-header{background:#14162b;color:#fff;padding:calc(24px + env(safe-area-inset-top)) 20px 0}
-h1{font:600 28px 'Playfair Display',Georgia,serif;max-width:620px;margin:0 auto 18px}
-.keys{height:34px;max-width:620px;margin:auto;background:repeating-linear-gradient(90deg,#fffdf6 0 27px,#14162b 27px 29px);position:relative}
-.keys:after{content:"";position:absolute;inset:0 0 14px;background:repeating-linear-gradient(90deg,transparent 0 22px,#14162b 22px 35px,transparent 35px 51px,#14162b 51px 64px,transparent 64px 109px,#14162b 109px 122px,transparent 122px 138px,#14162b 138px 151px,transparent 151px 167px,#14162b 167px 180px,transparent 180px 203px)}
-h2{font:600 21px 'Playfair Display',Georgia,serif;margin:22px 0 10px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:10px}
-.hero{background:linear-gradient(135deg,#4b3fe0,#2a2175);color:#fff;border:0;padding:22px}
-.big{font-size:36px;font-weight:800}
+:root{--bg:#f4f0ff;--card:#fff;--ink:#2d2250;--mute:#6f6592;--acc:#7656c9;--soft:#ebe4ff;--line:#e4dcf7;color-scheme:light}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+body{background:linear-gradient(180deg,#e6dcff,var(--bg) 320px) no-repeat var(--bg);color:var(--ink);font:16px Manrope,-apple-system,sans-serif;min-height:100vh;padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+main,header{max-width:620px;margin:auto;padding:16px}
+header{padding-top:calc(20px + env(safe-area-inset-top))}
+h1{font-size:25px;font-weight:800;letter-spacing:-.5px}
+.keys{height:8px;width:84px;margin-top:8px;border-radius:8px;background:repeating-linear-gradient(90deg,var(--acc) 0 9px,transparent 9px 12px)}
+h2{font-size:18px;font-weight:800;margin:22px 4px 10px}
+.card{background:var(--card);border-radius:22px;padding:16px;margin-bottom:10px;box-shadow:0 6px 20px #6d4fc212}
+.hero{background:linear-gradient(135deg,#d9ccff,#f1d9f7);padding:22px;position:relative;overflow:hidden}
+.hero:after{content:"♪";position:absolute;right:16px;top:-16px;font-size:120px;color:#fff;opacity:.6}
+.big{font-size:36px;font-weight:800;letter-spacing:-1px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.les{display:flex;gap:12px;align-items:center}
-.les>div{flex:1;min-width:0;overflow-wrap:anywhere;cursor:pointer}
-.time{font-weight:800;font-size:18px;border-right:3px solid var(--gold);padding-right:12px}
-small{color:var(--mute);display:block}.hero small{color:#d8d5ff}
-button,input{font:inherit;color:inherit;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:11px}
-button{cursor:pointer;font-weight:600}
-.on{background:var(--acc);border-color:var(--acc);color:#fff}
-.days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
-.days button{padding:8px 0;font-size:13px}.days b{display:block;font-size:17px}
-.days i{display:block;height:5px;width:5px;border-radius:5px;margin:3px auto 0}.days i.dot{background:var(--gold)}
 .row{display:flex;gap:8px;align-items:center;justify-content:space-between}
-nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;gap:8px;padding:10px 10px calc(10px + env(safe-area-inset-bottom))}
-nav button{flex:1;max-width:190px}
-.add{width:100%;background:var(--acc);color:#fff;border:0;padding:15px;margin-top:6px}
-dialog{width:min(420px,94vw);border:0;border-radius:22px;padding:20px;background:var(--card);color:var(--ink)}
-dialog::backdrop{background:#0009}
+small{color:var(--mute);display:block}.hero small{color:#4d3d80}
+button,input{font:inherit;color:var(--ink);border-radius:14px;border:1px solid var(--line);background:var(--card);padding:11px}
+button{cursor:pointer;font-weight:600;transition:transform .15s}button:active{transform:scale(.95)}
+.on,.add{background:var(--acc);border-color:var(--acc);color:#fff}
+.add{width:100%;padding:15px;margin-top:6px;box-shadow:0 8px 20px #7656c94d}
+.les{display:flex;gap:9px;align-items:center}
+.les>div{flex:1;min-width:0;overflow-wrap:anywhere;cursor:pointer}
+.les button{padding:9px 11px}
+.time{font-weight:800}
+.av{width:38px;height:38px;border-radius:14px;display:grid;place-items:center;font-weight:800;flex:none!important}
+.tag{color:#a5367a;font-size:12px;font-weight:600;display:block}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.days button{padding:9px 0;font-size:13px}.days b{display:block;font-size:17px}
+.days i{display:block;height:5px;width:5px;border-radius:5px;margin:3px auto 0}.days i.dot{background:#d46aa8}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chips button{background:var(--soft);border:0;min-width:72px}
+progress{width:100%;accent-color:var(--acc)}
+nav{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));max-width:480px;margin:auto;display:flex;padding:6px;border-radius:28px;background:#ffffffd9;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 10px 30px #4b318f33}
+nav button{flex:1;border:0;background:none;padding:8px 0;border-radius:22px;font-size:11px;color:var(--mute)}
+nav button.on{background:var(--soft);color:#4f3399}
+nav svg{display:block;margin:0 auto 2px;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+dialog{width:100%;max-width:480px;margin:auto auto 0;max-height:92vh;border:0;border-radius:28px 28px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom));background:var(--card);color:var(--ink)}
+dialog[open]{animation:up .3s ease}dialog::backdrop{background:#2d225077}
 label{display:block;font-size:13px;color:var(--mute);margin-top:10px}
-label input:not([type=checkbox]){display:block;width:100%;margin-top:4px;color:var(--ink);font-size:16px}
-body{background:radial-gradient(90% 40% at 100% 0,#8b5cf633,transparent),radial-gradient(80% 40% at 0 60%,#ec489922,transparent),var(--bg);min-height:100vh}
-header{background:linear-gradient(120deg,#14162b,#34206b 60%,#6d2a6e);border-radius:0 0 28px 28px;overflow:hidden;padding-bottom:16px}
-.keys{border-radius:0 0 10px 10px;overflow:hidden;height:40px;box-shadow:0 8px 20px #0006}
-.card{box-shadow:0 8px 24px #3b2f8a14}
-.hero{background:linear-gradient(135deg,#5b45f0,#8a2f9e 65%,#c2417a);position:relative;overflow:hidden}
-.hero:after{content:"♪";position:absolute;right:14px;top:-18px;font-size:130px;opacity:.14}
-.add{background:linear-gradient(90deg,#5b45f0,#a23b95);border-radius:16px}
-.av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;flex:none!important}
-.les{gap:9px}.les button{padding:9px}
-.tag{color:#c2417a;font-size:12px;font-weight:600;display:block}
-nav{border-radius:22px 22px 0 0}nav button{font-size:13px;padding:11px 2px}
+label input:not([type=checkbox]){display:block;width:100%;min-width:0;margin-top:4px;font-size:16px}
+.in>*{animation:rise .35s ease backwards}.in>:nth-child(2){animation-delay:.05s}.in>:nth-child(3){animation-delay:.1s}.in>:nth-child(n+4){animation-delay:.15s}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+@keyframes up{from{transform:translateY(100%)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#hi{position:fixed;inset:0;z-index:9;display:grid;place-content:center;text-align:center;background:linear-gradient(160deg,#6f4fc4,#a98be6 55%,#eab8dc);color:#fff;animation:bye .5s 2s forwards}
+#hi span{display:block;animation:rise .8s backwards}#hi span:first-child{font-size:64px;animation-name:pop}#hi span:nth-child(2){font-size:20px;animation-delay:.3s}#hi b{display:block;font-size:36px;animation:rise .8s .55s backwards}
+@keyframes bye{to{opacity:0;visibility:hidden;transform:scale(1.08)}}
+@keyframes pop{from{opacity:0;transform:scale(.3) rotate(-25deg)}}
+.stage{background:linear-gradient(150deg,#5d43ab,#9273d6 60%,#d79ac9);color:#fff;border-radius:30px;padding:22px;margin-bottom:12px;overflow:hidden;box-shadow:0 16px 34px #6d4fc255}
+.stage small{color:#f1eaff}.stage svg{display:block;width:100%;height:130px;margin-top:6px}
+.note{animation:float 3s ease-in-out infinite alternate}@keyframes float{to{transform:translateY(-12px)}}
+.sl>*{animation:sl .3s ease}.sr>*{animation:sr .3s ease}@keyframes sl{from{opacity:0;transform:translateX(50px)}}@keyframes sr{from{opacity:0;transform:translateX(-50px)}}
+.bars{display:flex;gap:8px;height:130px;align-items:flex-end;text-align:center;font-size:12px}.bars div{flex:1}.bars i{display:block;border-radius:10px;background:linear-gradient(#a98be6,#7656c9);animation:grow .6s ease}@keyframes grow{from{height:0}}
+.table{display:flex;gap:3px;margin-top:8px}.col{flex:1;min-width:0;position:relative;background:#f6f3ff;border-radius:8px}
+.col button{position:absolute;left:0;right:0;padding:0;border:0;border-radius:6px;background:#a98be6;color:#fff;font-size:9px;overflow:hidden}.col button.on{background:#7656c9}
+select{font:inherit;color:var(--ink);padding:11px;border-radius:14px;border:1px solid var(--line);background:#fff;width:100%;margin:10px 0 0}
+.strip{display:flex;gap:8px;overflow-x:auto;position:relative;scroll-snap-type:x proximity;padding:10px 2px;scrollbar-width:none}.strip::-webkit-scrollbar{display:none}
+.strip button{flex:0 0 58px;padding:9px 0;font-size:12px;scroll-snap-align:center}.strip b{display:block;font-size:20px}.strip i{display:block;width:6px;height:6px;border-radius:6px;margin:3px auto 0}.strip i.dot{background:#d46aa8}
+html,body{overflow-x:hidden;width:100%;overscroll-behavior-x:none;touch-action:pan-x pan-y;-webkit-text-size-adjust:100%}
+@supports(overflow:clip){html,body{overflow-x:clip}}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr))}input,select{min-width:0;max-width:100%;font-size:16px}dialog{overflow-x:hidden}
+.stage{position:relative}.stage:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 40%,#ffffff30 50%,transparent 60%);transform:translateX(-100%);animation:shine 6s 3s infinite;pointer-events:none}@keyframes shine{25%,100%{transform:translateX(100%)}}
+.hero{border:1px solid #fff}.hero .big{font-size:44px}
+.stat span{display:grid;place-items:center;width:36px;height:36px;border-radius:13px;background:var(--soft);margin-bottom:8px}
+.dot-live{display:inline-block;width:9px;height:9px;border-radius:9px;background:#d4478f;margin-right:6px;animation:pulse 1.2s infinite alternate}@keyframes pulse{to{opacity:.25}}
 </style>
 </head>
 <body>
+<div id="hi" onclick="this.remove()"><div><span>🎹</span><span>Здравствуйте,</span><b>Евгения</b></div></div>
 <header><h1>Фортепианная студия</h1><div class="keys"></div></header>
 <main id="app"></main>
 <nav id="nav"></nav>
@@ -73,7 +96,7 @@ nav{border-radius:22px 22px 0 0}nav button{font-size:13px;padding:11px 2px}
 <button class="add">Перенести этот урок</button><div class="grid" style="margin-top:8px"><button type="button" id="back">Вернуть назад</button><button type="button" onclick="mv.close()">Отмена</button></div></form></dialog>
 <script>
 const KEY='piano-studio',$=id=>document.getElementById(id),app=$('app'),dlg=$('dlg'),f=$('f');
-let L=[],broken=false,page='home',edit=null;
+let last='',weekly=false,from='10:00',to='20:00',slots=[],L=[],broken=false,page='home',edit=null;
 try{L=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(L))throw 0}catch(e){L=[];broken=true}
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const D=s=>new Date(s+'T12:00');
@@ -85,7 +108,7 @@ const sum=a=>a.reduce((s,l)=>s+l.price,0);
 const fmt=(s,o)=>D(s).toLocaleDateString('ru-RU',o);
 const sort=a=>a.sort((x,y)=>(x.date+x.time).localeCompare(y.date+y.time));
 function save(){if(broken)return alert('Данные не читаются, сохранение отключено, чтобы их не стереть.');try{localStorage.setItem(KEY,JSON.stringify(L))}catch(e){alert('Не удалось сохранить на этом устройстве')}}
-const item=(l,withDate)=>`<div class="card les"><span class="time">${l.time}</span><span class="av" style="background:hsl(${[...l.name].reduce((a,c)=>a+c.charCodeAt(0)*7,0)%360} 55% 48%)">${esc(l.name[0])}</span><div onclick="openForm('${l.id}')"><b>${esc(l.name)}</b><small>${withDate?fmt(l.date,{day:'numeric',month:'long'})+', ':''}${l.dur} мин, ${rub(l.price)}</small>${l.from?`<span class="tag">Перенесён с ${fmt(l.from.date,{day:'numeric',month:'short'})}, ${esc(l.from.time)}</span>`:''}</div>${l.done?'':`<button onclick="openMove('${l.id}')" aria-label="Перенести">⇄</button>`}<button class="${l.done?'on':''}" onclick="toggle('${l.id}')">${l.done?'✓':'○'}</button></div>`;
+const item=(l,withDate)=>`<div class="card les"><span class="time">${l.time}</span><span class="av" style="background:hsl(${[...l.name].reduce((a,c)=>a+c.charCodeAt(0)*7,0)%360} 70% 86%)">${esc(l.name[0])}</span><div onclick="openForm('${l.id}')"><b>${esc(l.name)}</b><small>${withDate?fmt(l.date,{day:'numeric',month:'long'})+', ':''}${l.dur} мин, ${rub(l.price)}</small>${l.from?`<span class="tag">Перенесён с ${fmt(l.from.date,{day:'numeric',month:'short'})}, ${esc(l.from.time)}</span>`:''}</div>${l.done?'':`<button onclick="openMove('${l.id}')" aria-label="Перенести">⇄</button>`}<button class="${l.done?'on':''}" onclick="toggle('${l.id}')">${l.done?'✓':'○'}</button></div>`;
 const list=(a,empty)=>a.length?a.map(l=>item(l)).join(''):`<div class="card"><small>${empty}</small></div>`;
 function render(){
  sort(L);
@@ -94,15 +117,20 @@ function render(){
  let h='';
  if(page==='home'){
   const next=L.find(l=>!l.done&&(l.date>today||l.date===today&&l.time>=t));
-  const m=inM(today.slice(0,7)).filter(l=>l.done);
-  h=`<div class="card hero"><small>Следующий урок</small><div class="big">${next?next.time:'Свободно'}</div>${next?esc(next.name)+', '+fmt(next.date,{weekday:'long',day:'numeric',month:'long'}):'Добавьте урок в расписание'}</div>
-  <div class="grid"><div class="card"><small>Уроков за месяц</small><div class="big">${m.length}</div></div><div class="card"><small>Заработано</small><b style="font-size:23px">${rub(sum(m))}</b></div></div>
-  <h2>Сегодня, ${fmt(today,{day:'numeric',month:'long'})}</h2>${list(L.filter(l=>l.date===today),'Сегодня уроков нет')}`;
+  const m=inM(today.slice(0,7)).filter(l=>l.done),td=L.filter(l=>l.date===today),dn=td.filter(l=>l.done).length;
+  const live=L.find(l=>l.date===today&&mins(l.time)<=mins(t)&&mins(t)<mins(l.time)+l.dur);
+  let label='Следующий урок',big='Свободно',info='Впереди уроков нет';
+  if(live){label='Сейчас идёт урок';big=live.time+' – '+hm(mins(live.time)+live.dur);info=`<b>${esc(live.name)}</b>, осталось ${mins(live.time)+live.dur-mins(t)} мин`+(next&&next!==live&&next.date===today?`<small>Потом в ${next.time}: ${esc(next.name)}</small>`:'')}
+  else if(next){const x=mins(next.time)-mins(t),when=next.date===today?'сегодня':next.date===shift(today,1)?'завтра':fmt(next.date,{day:'numeric',month:'long'});label+=' '+when;big=next.time;info=`<b>${esc(next.name)}</b>`+(next.date===today?`, через ${x>59?(x/60|0)+' ч ':''}${x%60} мин`:'')}
+  h=`<div class="stage"><div class="row"><b style="font-size:19px">${fmt(today,{weekday:'long',day:'numeric',month:'long'})}</b>${weather()}</div>${piano}</div>
+  <div class="card hero"><small>${live?'<i class="dot-live"></i>':''}${label}</small><div class="big">${big}</div>${info}</div>
+  <div class="grid"><div class="card stat"><span>🎼</span><small>Уроков за месяц</small><div class="big">${m.length}</div></div><div class="card stat"><span>💜</span><small>Заработано</small><b style="font-size:23px">${rub(sum(m))}</b></div></div>
+  <h2>Сегодня</h2>${td.length?`<div class="card">Проведено ${dn} из ${td.length}<progress value="${dn}" max="${td.length}"></progress></div>`:''}${list(td,'Сегодня можно отдохнуть ☕')}`;
  }
  if(page==='plan'){
-  const mon=shift(day,-((D(day).getDay()+6)%7));
-  h=`<div class="row" style="margin-bottom:8px"><button onclick="go(-7)" aria-label="Прошлая неделя">‹</button><input type="date" value="${day}" onchange="if(this.value){day=this.value;render()}"><button onclick="go(7)" aria-label="Следующая неделя">›</button></div><div class="days">`;
-  for(let i=0;i<7;i++){const d=shift(mon,i);h+=`<button class="${d===day?'on':''}" onclick="day='${d}';render()">${fmt(d,{weekday:'short'})}<b>${D(d).getDate()}</b><i class="${L.some(l=>l.date===d)?'dot':''}"></i></button>`}
+  const a=shift(today,-60),b=shift(day,-14),c=shift(today,180),e=shift(day,14),end=c>e?c:e;
+  h=`<input type="date" value="${day}" onchange="if(this.value){day=this.value;render()}" style="width:100%"><div class="strip" id="strip">`;
+  for(let d=a<b?a:b;d<=end;d=shift(d,1))h+=`<button class="${d===day?'on':''}" onclick="day='${d}';render()">${fmt(d,{weekday:'short'})}<b>${D(d).getDate()}</b>${fmt(d,{month:'short'}).replace('.','')}<i class="${L.some(l=>l.date===d)?'dot':''}"></i></button>`;
   h+=`</div><h2>${fmt(day,{weekday:'long',day:'numeric',month:'long'})}</h2>${list(L.filter(l=>l.date===day),'В этот день пока свободно')}`;
  }
  if(page==='money'){
@@ -114,11 +142,15 @@ function render(){
   <div class="grid"><div class="card"><small>Ещё не отмечено</small><b>${rub(sum(all)-sum(done))}</b></div><div class="card"><small>Всего по расписанию</small><b>${rub(sum(all))}</b></div></div>
   <h2>По ученикам</h2>${Object.entries(by).map(([n,a])=>`<div class="card row"><div><b>${esc(n)}</b><small>Уроков: ${a.length}</small></div><b>${rub(sum(a))}</b></div>`).join('')||'<div class="card"><small>Отметьте урок как прошедший, и он появится здесь</small></div>'}
   ${wait.length?'<h2>Прошли? Отметьте</h2>'+wait.map(l=>item(l,true)).join(''):''}
-  <h2>Резервная копия</h2><div class="grid"><button onclick="backup()">Скачать копию</button><button onclick="$('file').click()">Восстановить</button></div><input type="file" id="file" accept=".json" hidden onchange="restore(this.files[0])">`;
+  ${award()}<h2>Резервная копия</h2><div class="grid"><button onclick="backup()">Скачать копию</button><button onclick="$('file').click()">Восстановить</button></div><input type="file" id="file" accept=".json" hidden onchange="restore(this.files[0])">`;
  }
+ if(page==='view')h=view();
  if(page==='fun')h=fun();
- app.innerHTML=(page==='money'||page==='fun'?'':'<button class="add" style="margin-bottom:12px" onclick="openForm()">+ Добавить урок</button>')+h;
- $('nav').innerHTML=[['home','Главная'],['plan','Расписание'],['money','Прибыль'],['fun','Фишки']].map(([p,n])=>`<button class="${p===page?'on':''}" onclick="stopM();page='${p}';render();scrollTo(0,0)">${n}</button>`).join('');
+ const old=$('strip'),sp=old?old.scrollLeft:null;
+ app.innerHTML=(page!=='plan'?'':'<button class="add" style="margin-bottom:12px" onclick="openForm()">+ Добавить урок</button>')+h;
+ $('nav').innerHTML=[['home','Главная','M3 11l9-8 9 8M5 10v10h14V10'],['plan','Расписание','M4 6h16v14H4zM4 10h16M8 3v4M16 3v4'],['money','Прибыль','M5 20v-7M12 20V4M19 20v-11'],['view','Обзор','M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z'],['fun','Окошки','M12 3a9 9 0 100 18 9 9 0 000-18M12 7v5l3 3']].map(([p,n,d])=>`<button class="${p===page?'on':''}" onclick="page='${p}';render();scrollTo(0,0)"><svg viewBox="0 0 24 24"><path d="${d}"/></svg>${n}</button>`).join('');
+ const el=$('strip');if(el){if(sp!==null)el.scrollLeft=sp;const c=el.querySelector('.on');if(sp===null||c.offsetLeft<el.scrollLeft||c.offsetLeft+c.offsetWidth>el.scrollLeft+el.clientWidth)el.scrollLeft=c.offsetLeft-(el.clientWidth-c.offsetWidth)/2}
+ const k=page;app.className=k===last?'':'in';last=k;
 }
 function go(n){day=shift(day,n);render()}
 function toggle(id){const l=L.find(x=>x.id===id);l.done=!l.done;save();render()}
@@ -172,26 +204,78 @@ function move(date,time){
 }
 m.onsubmit=e=>{e.preventDefault();move(m.date.value,m.time.value)};
 $('back').onclick=()=>move(cur.from.date,cur.from.time);
-let bpm=80,timer=null,ac,beat=0,task='Нажмите кнопку, и выпадет задание';
-const tasks=['Гамма до мажор двумя руками','Сыграть пьесу очень тихо','Угадать интервал на слух','Прохлопать ритм за учителем','Сочинить мелодию из трёх нот','Арпеджио с закрытыми глазами','Сыграть фрагмент в два раза медленнее'];
-function tick(){const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=beat++%4?800:1300;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.3,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.08);o.start();o.stop(ac.currentTime+.1)}
-function stopM(){clearInterval(timer);timer=null}
-function startM(){stopM();ac=ac||new AudioContext();ac.resume();beat=0;tick();timer=setInterval(tick,60000/bpm)}
-function metro(){timer?stopM():startM();render()}
-function tempo(v){bpm=+v;$('bpm').textContent=bpm;if(timer)startM()}
-function free(){
- let at=540,o=[];
- L.filter(l=>l.date===day).forEach(l=>{if(mins(l.time)-at>=40)o.push(hm(at)+' до '+hm(Math.min(mins(l.time),1200)));at=Math.max(at,mins(l.time)+l.dur)});
- if(1200-at>=40)o.push(hm(at)+' до 20:00');
- return o.filter(x=>x.slice(0,5)<'20:00').map(x=>'с '+x).join('<br>')||'Свободных окон нет';
+try{const h=JSON.parse(localStorage.getItem(KEY+'-hours'));if(h)[from,to]=h}catch(e){}
+function hours(a,b){if(a&&b&&a<b){from=a;to=b;try{localStorage.setItem(KEY+'-hours',JSON.stringify([a,b]))}catch(e){}}render()}
+function freeAt(date,t){
+ const n=iso(new Date());
+ if(date<n||date===n&&hm(t)<new Date().toTimeString().slice(0,5))return false;
+ const dates=Array.from({length:weekly?12:1},(_,i)=>shift(date,i*7));
+ return !L.some(l=>dates.includes(l.date)&&t<mins(l.time)+l.dur&&mins(l.time)<t+40);
 }
 function fun(){
- const n=L.filter(l=>l.done).length,goal=[10,50,100,250,500,1000,5000].find(g=>g>n)||n+1000;
- return `<h2>Метроном</h2><div class="card hero"><div class="big"><span id="bpm">${bpm}</span> уд/мин</div><input type="range" min="40" max="208" value="${bpm}" oninput="tempo(this.value)" style="width:100%" aria-label="Темп"><button onclick="metro()" style="color:#14162b;background:#fff">${timer?'Стоп':'Старт'}</button></div>
- <h2>Свободные окна</h2><div class="card"><input type="date" value="${day}" onchange="if(this.value){day=this.value;render()}"><p style="margin-top:10px">${free()}</p></div>
- <h2>Кубик заданий для ученика</h2><div class="card"><p style="margin-bottom:10px"><b>${task}</b></p><button onclick="task=tasks[Math.random()*tasks.length|0];render()">🎲 Бросить</button></div>
- <h2>Ваши достижения</h2><div class="card">🏆 Проведено уроков: <b>${n}</b><small>До награды «${goal} уроков» осталось ${goal-n}</small><progress value="${n}" max="${goal}" style="width:100%"></progress></div>`;
+ slots=[];
+ let h=`<div class="card"><b>Когда записать нового ученика</b><small>Нажмите на время, чтобы добавить урок на 40 минут</small><div class="grid" style="margin-top:12px"><button class="${weekly?'':'on'}" onclick="weekly=false;render()">Разово</button><button class="${weekly?'on':''}" onclick="weekly=true;render()">Каждую неделю</button></div><div class="grid"><label>Работаю с<input type="time" value="${from}" onchange="hours(this.value,to)"></label><label>до<input type="time" value="${to}" onchange="hours(from,this.value)"></label></div><label>Показать неделю с<input type="date" value="${day}" onchange="if(this.value){day=this.value;render()}"></label></div>`;
+ for(let i=0;i<7;i++){
+  const d=shift(day,i),a=[];
+  for(let t=mins(from);t+40<=mins(to);){
+   if(freeAt(d,t)){a.push(t);t+=45;continue}
+   t+=5;
+  }
+  if(!a.length)continue;
+  slots.push({d,a});
+  h+=`<div class="card"><b>${fmt(d,{weekday:'long',day:'numeric',month:'long'})}</b><div class="chips">${a.map(t=>`<button onclick="openSlot('${d}','${hm(t)}')">${hm(t)}</button>`).join('')}</div></div>`;
+ }
+ return h+(slots.length?'<button class="add" id="copy" onclick="copy()">Скопировать окошки для родителей</button>':'<div class="card">На этой неделе свободных окон нет</div>');
 }
+function openSlot(d,t){openForm();f.date.value=d;f.time.value=t;f.rep.checked=weekly}
+function copy(){
+ const text='Свободное время для занятий:\n'+slots.map(x=>fmt(x.d,weekly?{weekday:'long'}:{weekday:'short',day:'numeric',month:'long'})+': '+x.a.map(hm).join(', ')).join('\n');
+ navigator.clipboard.writeText(text).then(()=>$('copy').textContent='Скопировано ✓').catch(()=>alert(text));
+}
+function award(){
+ const n=L.filter(l=>l.done).length,goal=[10,50,100,250,500,1000,5000].find(g=>g>n)||n+1000;
+ return `<h2>Достижения</h2><div class="card">🏆 Проведено уроков: <b>${n}</b><small>До «${goal} уроков» осталось ${goal-n}</small><progress value="${n}" max="${goal}"></progress></div>`;
+}
+const piano=`<svg viewBox="0 0 320 130" aria-hidden="true"><path d="M70 78V30q0-20 30-20 35 0 50 24t55 22q40 0 45 22z" fill="#2d2250"/><rect x="62" y="76" width="196" height="24" rx="5" fill="#2d2250"/><path d="M70 90h180" stroke="#fff" stroke-width="12"/><path d="M70 87h180" stroke="#2d2250" stroke-width="7" stroke-dasharray="4 5 4 13"/><path d="M80 100v26M240 100v26M160 100v20" stroke="#2d2250" stroke-width="7"/><g fill="#fff" font-size="26"><text class="note" x="22" y="60">♪</text><text class="note" x="270" y="40" style="animation-delay:-1.5s">♫</text><text class="note" x="230" y="24" style="animation-delay:-.7s">♩</text></g></svg>`;
+function view(){
+ const mon=shift(day,-((D(day).getDay()+6)%7)),days=[0,1,2,3,4,5,6].map(i=>shift(mon,i)),week=L.filter(l=>days.includes(l.date));
+ const count=days.map(d=>week.filter(l=>l.date===d).length),max=Math.max(1,...count),wd=d=>fmt(d,{weekday:'short'});
+ const lo=Math.floor(Math.min(mins(from),...week.map(l=>mins(l.time)))/60)*60,hi=Math.max(mins(to),...week.map(l=>mins(l.time)+l.dur)),H=360,k=H/(hi-lo);
+ const names=[...new Set(L.map(l=>l.name))].sort();
+ return `<div class="row"><button onclick="swipe(-7)" aria-label="Прошлая неделя">‹</button><b>${fmt(mon,{day:'numeric',month:'short'})} – ${fmt(days[6],{day:'numeric',month:'short'})}</b><button onclick="swipe(7)" aria-label="Следующая неделя">›</button></div>
+ <h2>Загруженность</h2><div class="card bars">${days.map((d,i)=>`<div>${count[i]}<i style="height:${count[i]/max*85+3}px"></i>${wd(d)}</div>`).join('')}</div>
+ <div class="card"><small>Сетка недели с ${hm(lo)} до ${hm(hi)}. Нажмите на урок, чтобы открыть</small><div class="table">${days.map(d=>`<div style="flex:1;min-width:0;text-align:center;font-size:11px">${wd(d)}<div class="col" style="height:${H}px">${week.filter(l=>l.date===d).map(l=>`<button class="${l.done?'on':''}" style="top:${(mins(l.time)-lo)*k}px;height:${Math.max(16,l.dur*k)}px" onclick="openForm('${l.id}')">${l.time}<br>${esc(l.name)}</button>`).join('')}</div></div>`).join('')}</div></div>
+ <h2>Напоминания на iPhone</h2><div class="card"><small>Добавьте будущие уроки в Календарь, и телефон напомнит о них</small><select id="before"><option value="15">За 15 минут</option><option value="30">За 30 минут</option><option value="60">За час</option></select><button class="add" onclick="ics()">Добавить в Календарь</button></div>
+ <h2>Ученики</h2>${names.map(n=>{const a=L.filter(l=>l.name===n),nx=a.find(l=>!l.done&&l.date>=iso(new Date()));return `<div class="card row"><div><b>${esc(n)}</b><small>Проведено: ${a.filter(l=>l.done).length}${nx?', следующий '+fmt(nx.date,{day:'numeric',month:'short'}):''}</small></div><b>${rub(a[a.length-1].price)}</b></div>`}).join('')||'<div class="card">Пока никого нет</div>'}`;
+}
+function ics(){
+ const a=L.filter(l=>!l.done&&l.date>=iso(new Date()));
+ if(!a.length)return alert('Будущих уроков нет');
+ const n=$('before').value,z=x=>x.replace(/[-:]/g,''),stamp=z(new Date().toISOString().slice(0,19))+'Z';
+ const text=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//piano-studio//RU',...a.flatMap(l=>['BEGIN:VEVENT','UID:'+l.id+'@piano-studio','DTSTAMP:'+stamp,'DTSTART:'+z(l.date)+'T'+z(l.time)+'00','DURATION:PT'+l.dur+'M','SUMMARY:Урок: '+l.name.replace(/[\\;,]/g,'\\$&'),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Скоро урок','TRIGGER:-PT'+n+'M','END:VALARM','END:VEVENT']),'END:VCALENDAR'].join('\r\n');
+ const x=document.createElement('a');x.href=URL.createObjectURL(new Blob([text],{type:'text/calendar'}));x.download='lessons.ics';x.click();
+}
+function swipe(n){day=shift(day,n);render();app.className='';void app.offsetWidth;app.className=n>0?'sl':'sr'}
+let sx=0,sy=0;
+app.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+app.addEventListener('touchend',e=>{const x=e.changedTouches[0].clientX-sx,y=e.changedTouches[0].clientY-sy;if(page==='view'&&Math.abs(x)>60&&Math.abs(x)>Math.abs(y)*1.5&&e.target.tagName!=='INPUT')swipe(x<0?7:-7)});
+app.style.minHeight='60vh';
+setTimeout(()=>{const h=$('hi');if(h)h.remove()},2600);
+let wx=null,wxAt=0,wxBusy=false;
+function weather(){return wx?`<span style="font-weight:800;font-size:19px;white-space:nowrap">${wx}</span>`:`<button onclick="loadWeather()" style="padding:6px 10px;font-size:13px">Погода</button>`}
+function loadWeather(){
+ if(wxBusy||!navigator.geolocation)return;wxBusy=true;
+ navigator.geolocation.getCurrentPosition(async pos=>{
+  try{const c=pos.coords,j=await(await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${c.latitude.toFixed(2)}&longitude=${c.longitude.toFixed(2)}&current=temperature_2m,weather_code`)).json();
+   const n=j.current.weather_code,icon=n===0?'☀️':n<4?'⛅':n<50?'🌫️':n<70?'🌧️':n<80?'❄️':n<85?'🌧️':n<87?'❄️':'⛈️';
+   wx=icon+' '+Math.round(j.current.temperature_2m)+'°';wxAt=Date.now();if(page==='home')render()}catch(e){}
+  wxBusy=false;
+ },()=>{wxBusy=false;alert('Нет доступа к геопозиции. Разрешите его в настройках, чтобы видеть погоду.')},{timeout:10000,maximumAge:6e5});
+}
+function refresh(){if(document.hidden)return;if(page==='home')render();if(wx&&Date.now()-wxAt>9e5)loadWeather()}
+setInterval(refresh,20000);document.addEventListener('visibilitychange',refresh);
+setTimeout(loadWeather,2700);
+['gesturestart','gesturechange'].forEach(n=>document.addEventListener(n,e=>e.preventDefault(),{passive:false}));
 render();
 </script>
 </body>
