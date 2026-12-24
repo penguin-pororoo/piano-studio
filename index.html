@@ -78,6 +78,16 @@ html,body{overflow-x:hidden;width:100%;overscroll-behavior-x:none;touch-action:p
 textarea{width:100%;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:10px;color:var(--ink)}
 .les{touch-action:pan-y;transition:transform .2s}a.btn{display:block;text-align:center;text-decoration:none;color:var(--ink);background:var(--soft);padding:11px;border-radius:14px;margin-top:8px}
 #bk{margin-bottom:10px;border:0;background:#ffffffb3;border-radius:20px;padding:8px 16px;color:var(--acc)}
+.les.home{background:linear-gradient(100deg,#fff 55%,#ffeede);box-shadow:inset 4px 0 0 #e9935a,0 6px 20px #6d4fc212}
+.hm{display:inline-block;margin-top:3px;padding:2px 8px;border-radius:9px;background:#ffe6d2;color:#8a4617;font-size:12px;font-weight:600}
+.tog{display:flex;align-items:center;gap:8px}.tog input{width:18px;height:18px;accent-color:#e9935a}
+.card{transition:transform .15s}.les:active,.card[data-n]:active{transform:scale(.98)}
+.pop{animation:ok .5s ease}@keyframes ok{40%{transform:scale(1.35) rotate(-10deg)}}
+nav button.on svg{animation:ok .4s ease}
+dialog[open]{animation:up .35s cubic-bezier(.2,.9,.3,1.1)}dialog::backdrop{backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+dialog:before{content:"";display:block;width:40px;height:5px;border-radius:5px;background:var(--line);margin:-10px auto 12px}
+progress{appearance:none;-webkit-appearance:none;height:10px;border:0;border-radius:9px;overflow:hidden;background:var(--soft);margin-top:8px}progress::-webkit-progress-bar{background:var(--soft)}progress::-webkit-progress-value{background:linear-gradient(90deg,#7656c9,#d46aa8);transition:width .5s}progress::-moz-progress-bar{background:var(--acc)}
+.fly{position:fixed;bottom:35%;z-index:20;font-size:30px;color:#7656c9;pointer-events:none;animation:fly 1s ease-out forwards}@keyframes fly{to{transform:translateY(-200px) rotate(30deg);opacity:0}}
 </style>
 </head>
 <body>
@@ -93,6 +103,7 @@ textarea{width:100%;font:inherit;font-size:16px;border:1px solid var(--line);bor
 <label>Цена урока, ₽<input name="price" type="number" min="0" required></label>
 <label id="rep"><input type="checkbox" name="rep"> Повторять каждую неделю</label>
 <div id="wd" hidden><small style="margin-top:8px">Ещё дни в это же время</small><div class="chips"><label><input type="checkbox" name="w" value="1"> Пн</label><label><input type="checkbox" name="w" value="2"> Вт</label><label><input type="checkbox" name="w" value="3"> Ср</label><label><input type="checkbox" name="w" value="4"> Чт</label><label><input type="checkbox" name="w" value="5"> Пт</label><label><input type="checkbox" name="w" value="6"> Сб</label><label><input type="checkbox" name="w" value="0"> Вс</label></div><select name="weeks"><option value="12">На 12 недель</option><option value="24">На 24 недели</option><option value="40">На 40 недель</option></select></div>
+<label class="tog"><input type="checkbox" name="home"> 🏠 Урок на дому</label>
 <label id="all"><input type="checkbox" name="all"> Применить и к следующим неделям</label>
 <button class="add">Сохранить урок</button><button class="add" id="more" style="background:var(--soft);color:var(--ink);box-shadow:none">Сохранить и добавить ещё</button>
 <div class="grid" style="margin-top:8px"><button type="button" id="del">Удалить</button><button type="button" onclick="dlg.close()">‹ Назад</button></div>
@@ -121,7 +132,9 @@ let S={};try{S=JSON.parse(localStorage.getItem(KEY+'-students'))||{}}catch(e){br
 let snap=JSON.stringify([L,S]),prev,tt;
 function save(){if(broken)return alert('Данные не читаются, сохранение отключено, чтобы их не стереть.');prev=snap;snap=JSON.stringify([L,S]);try{localStorage.setItem(KEY,JSON.stringify(L));localStorage.setItem(KEY+'-students',JSON.stringify(S))}catch(e){alert('Не удалось сохранить на этом устройстве')}$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,6000)}
 function undo(){[L,S]=JSON.parse(prev);save();$('toast').hidden=true;render()}
-const item=(l,withDate)=>`<div class="card les" data-id="${l.id}"><span class="time">${l.time}</span><span class="av" onclick="card(L.find(x=>x.id==='${l.id}').name)" style="background:hsl(${[...l.name].reduce((a,c)=>a+c.charCodeAt(0)*7,0)%360} 70% 86%)">${esc(l.name[0])}</span><div onclick="openForm('${l.id}')"><b>${esc(l.name)}</b><small>${withDate?fmt(l.date,{day:'numeric',month:'long'})+', ':''}${l.dur} мин, ${rub(l.price)}</small>${l.paid===false?'<span class="tag">Не оплачен</span>':''}${l.from?`<span class="tag">Перенесён с ${fmt(l.from.date,{day:'numeric',month:'short'})}, ${esc(l.from.time)}</span>`:''}</div>${l.done?'':`<button onclick="openMove('${l.id}')" aria-label="Перенести">⇄</button>`}<button class="${l.done?'on':''}" onclick="toggle('${l.id}')">${l.done?'✓':'○'}</button></div>`;
+let popId=null;
+function notes(){for(let i=0;i<7;i++){const n=document.createElement('span');n.className='fly';n.textContent='♪♫♩'[i%3];n.style.cssText=`left:${10+i*13}%;animation-delay:${i*.05}s`;document.body.append(n);setTimeout(()=>n.remove(),1600)}}
+const item=(l,withDate)=>`<div class="card les${l.home?' home':''}" data-id="${l.id}"><span class="time">${l.time}</span><span class="av" onclick="card(L.find(x=>x.id==='${l.id}').name)" style="background:hsl(${[...l.name].reduce((a,c)=>a+c.charCodeAt(0)*7,0)%360} 70% 86%)">${esc(l.name[0])}</span><div onclick="openForm('${l.id}')"><b>${esc(l.name)}</b><small>${withDate?fmt(l.date,{day:'numeric',month:'long'})+', ':''}${l.dur} мин, ${rub(l.price)}</small>${l.home?'<span class="hm">🏠 На дому</span>':''}${l.paid===false?'<span class="tag">Не оплачен</span>':''}${l.from?`<span class="tag">Перенесён с ${fmt(l.from.date,{day:'numeric',month:'short'})}, ${esc(l.from.time)}</span>`:''}</div>${l.done?'':`<button onclick="openMove('${l.id}')" aria-label="Перенести">⇄</button>`}<button class="${l.done?'on':''}${l.id===popId?' pop':''}" onclick="toggle('${l.id}')">${l.done?'✓':'○'}</button></div>`;
 const list=(a,empty)=>a.length?a.map(l=>item(l)).join(''):`<div class="card"><small>${empty}</small></div>`;
 function render(){
  sort(L);
@@ -169,7 +182,7 @@ function render(){
 function go(n){day=shift(day,n);render()}
 function toggle(id){
  const l=L.find(x=>x.id===id),st=S[l.name]=S[l.name]||{};
- const mark=(paid,fromSub)=>{l.done=true;l.paid=paid;if(fromSub){l.sub=true;st.c--}save();render()};
+ const mark=(paid,fromSub)=>{l.done=true;l.paid=paid;if(fromSub){l.sub=true;st.c--}save();popId=id;render();popId=null;notes()};
  if(l.done){if(l.sub)st.c=(+st.c||0)+1;l.done=false;delete l.paid;delete l.sub;save();render()}
  else if(st.c>0){mark(true,true);ask('Урок проведён ✓',`${l.name}: из абонемента списан 1 урок. Осталось: ${st.c}`,[['Понятно']])}
  else ask('Урок оплачен?',`${l.name}, ${rub(l.price)}`,[['Оплачен ✓',()=>mark(true)],['Не оплачен',()=>mark(false)]],true);
@@ -182,17 +195,17 @@ function ask(title,text,buttons,canBack){
 function openForm(id){
  edit=L.find(l=>l.id===id)||null;f.reset();
  const v=edit||{name:'',date:page==='plan'?day:iso(new Date()),time:'10:00',dur:40,price:1200};
- ['name','date','time','dur','price'].forEach(k=>f[k].value=v[k]);
+ ['name','date','time','dur','price'].forEach(k=>f[k].value=v[k]);f.home.checked=!!v.home;
  $('ft').textContent=edit?'Изменить урок':'Новый урок';
  $('rep').hidden=!!edit;$('wd').hidden=true;$('more').hidden=!!edit;$('all').hidden=!(edit&&edit.series&&!edit.from);$('del').hidden=!edit;
  $('names').innerHTML=[...new Set(L.map(l=>l.name))].map(n=>`<option value="${esc(n)}">`).join('');
  dlg.showModal();
 }
-f.name.onchange=()=>{const l=[...L].reverse().find(x=>x.name===f.name.value.trim());if(l&&!edit)f.price.value=l.price};
+f.name.onchange=()=>{const l=[...L].reverse().find(x=>x.name===f.name.value.trim());if(l&&!edit){f.price.value=l.price;f.home.checked=!!l.home}};
 const targets=()=>f.all.checked&&edit.series?L.filter(l=>l.series===edit.series&&l.date>=edit.date):[edit];
 f.onsubmit=e=>{
  e.preventDefault();
- const v={name:f.name.value.trim(),time:f.time.value,dur:+f.dur.value,price:+f.price.value},date=f.date.value;
+ const v={name:f.name.value.trim(),time:f.time.value,dur:+f.dur.value,price:+f.price.value,home:f.home.checked},date=f.date.value;
  if(!v.name)return;
  const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
  const series=f.rep.checked?uid():null;
@@ -215,7 +228,7 @@ async function restore(file){
  try{const j=JSON.parse(await file.text()),d=Array.isArray(j)?j:j.L;
   if(!Array.isArray(d)||!d.every(l=>/^\w+$/.test(l.id)&&/^\d{4}-\d\d-\d\d$/.test(l.date)&&/^\d\d:\d\d$/.test(l.time)&&typeof l.name==='string'&&Number.isFinite(l.price)&&Number.isFinite(l.dur)))throw 0;
   if(!confirm('Заменить текущие уроки данными из копии?'))return;
-  L=d;S=j.S||{};broken=false;save();render()}catch(e){alert('Это не файл копии студии')}
+  L=d;S=j.S||{};broken=false;migrate();save();render()}catch(e){alert('Это не файл копии студии')}
 }
 const mv=$('mv'),m=$('m');let cur;
 function openMove(id){cur=L.find(l=>l.id===id);m.date.value=cur.date;m.time.value=cur.time;$('mi').textContent=cur.name+'. Остальные недели не изменятся.';$('back').hidden=!cur.from;mv.showModal()}
@@ -270,7 +283,7 @@ function view(){
  const lo=Math.floor(Math.min(mins(from),...week.map(l=>mins(l.time)))/60)*60,hi=Math.max(mins(to),...week.map(l=>mins(l.time)+l.dur)),H=360,k=H/(hi-lo);
  return `<div class="row"><button onclick="swipe(-7)" aria-label="Прошлая неделя">‹</button><b>${fmt(mon,{day:'numeric',month:'short'})} – ${fmt(days[6],{day:'numeric',month:'short'})}</b><button onclick="swipe(7)" aria-label="Следующая неделя">›</button></div>
  <h2>Загруженность</h2><div class="card bars">${days.map((d,i)=>`<div>${count[i]}<i style="height:${count[i]/max*85+3}px"></i>${wd(d)}</div>`).join('')}</div>
- <div class="card"><small>Сетка недели с ${hm(lo)} до ${hm(hi)}. Нажмите на урок, чтобы открыть</small><div class="table">${days.map(d=>`<div style="flex:1;min-width:0;text-align:center;font-size:11px">${wd(d)}<div class="col" style="height:${H}px">${week.filter(l=>l.date===d).map(l=>`<button class="${l.done?'on':''}" style="top:${(mins(l.time)-lo)*k}px;height:${Math.max(16,l.dur*k)}px" onclick="openForm('${l.id}')">${l.time}<br>${esc(l.name)}</button>`).join('')}</div></div>`).join('')}</div></div>
+ <div class="card"><small>Сетка недели с ${hm(lo)} до ${hm(hi)}. Нажмите на урок, чтобы открыть</small><div class="table">${days.map(d=>`<div style="flex:1;min-width:0;text-align:center;font-size:11px">${wd(d)}<div class="col" style="height:${H}px">${week.filter(l=>l.date===d).map(l=>`<button class="${l.done?'on':''}" style="top:${(mins(l.time)-lo)*k}px;height:${Math.max(16,l.dur*k)}px" onclick="openForm('${l.id}')">${l.time}<br>${l.home?'🏠<br>':''}${esc(l.name)}</button>`).join('')}</div></div>`).join('')}</div></div>
  <h2>Напоминания на iPhone</h2><div class="card"><small>Добавьте будущие уроки в Календарь, и телефон напомнит о них</small><select id="before"><option value="15">За 15 минут</option><option value="30">За 30 минут</option><option value="60">За час</option></select><button class="add" onclick="ics()">Добавить в Календарь</button></div>
 `;
 }
@@ -278,7 +291,7 @@ function ics(){
  const a=L.filter(l=>!l.done&&l.date>=iso(new Date())&&l.date<=shift(iso(new Date()),60));
  if(!a.length)return alert('Будущих уроков нет');
  const n=$('before').value,z=x=>x.replace(/[-:]/g,''),stamp=z(new Date().toISOString().slice(0,19))+'Z';
- const text=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//piano-studio//RU',...a.flatMap(l=>['BEGIN:VEVENT','UID:'+l.id+'@piano-studio','DTSTAMP:'+stamp,'DTSTART:'+z(l.date)+'T'+z(l.time)+'00','DURATION:PT'+l.dur+'M','SUMMARY:Урок: '+l.name.replace(/[\\;,]/g,'\\$&'),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Скоро урок','TRIGGER:-PT'+n+'M','END:VALARM','END:VEVENT']),'END:VCALENDAR'].join('\r\n');
+ const text=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//piano-studio//RU',...a.flatMap(l=>['BEGIN:VEVENT','UID:'+l.id+'@piano-studio','DTSTAMP:'+stamp,'DTSTART:'+z(l.date)+'T'+z(l.time)+'00','DURATION:PT'+l.dur+'M','SUMMARY:Урок'+(l.home?' на дому':'')+': '+l.name.replace(/[\\;,]/g,'\\$&'),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Скоро урок','TRIGGER:-PT'+n+'M','END:VALARM','END:VEVENT']),'END:VCALENDAR'].join('\r\n');
  const x=document.createElement('a');x.href=URL.createObjectURL(new Blob([text],{type:'text/calendar'}));x.download='lessons.ics';x.click();
 }
 function swipe(n){day=shift(day,n);render();app.className='';void app.offsetWidth;app.className=n>0?'sl':'sr'}
@@ -348,6 +361,18 @@ try{if(!broken&&!localStorage.getItem(KEY+'-seed')){
  }
  localStorage.setItem(KEY,JSON.stringify(L));localStorage.setItem(KEY+'-seed','1');snap=JSON.stringify([L,S]);
 }}catch(e){}
+function migrate(){
+ if(S._v>=2)return;
+ const now=iso(new Date()),wd=l=>D(l.date).getDay();
+ L=L.filter(l=>!(l.name==='Анжелика'&&l.time==='17:20'&&wd(l)===4&&l.date>=now&&!l.done&&!l.from));
+ [[6,'10:00','Аида'],[6,'11:20','Анжелика'],[1,'19:30','Малика']].forEach(([w,time,name],i)=>{
+  const first=shift(now,(w-D(now).getDay()+7)%7);
+  for(let k=0;k<40;k++){const date=shift(first,k*7);if(!L.some(l=>l.date===date&&l.time===time))L.push({id:'n'+i+'w'+k,series:'new'+i,date,time,name,dur:40,price:(L.find(l=>l.name===name)||{}).price??1200,done:false})}
+ });
+ L.forEach(l=>{if(l.name==='Малика'&&(wd(l)===3&&l.time==='10:00'||wd(l)===1&&l.time==='19:30'))l.home=true});
+ S._v=2;
+}
+if(!broken){migrate();try{localStorage.setItem(KEY,JSON.stringify(L));localStorage.setItem(KEY+'-students',JSON.stringify(S))}catch(e){}snap=JSON.stringify([L,S])}
 render();
 </script>
 </body>
